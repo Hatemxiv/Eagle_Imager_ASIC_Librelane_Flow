@@ -1,0 +1,9 @@
+`verilator_config
+lint_off -rule DECLFILENAME
+lint_off -rule EOFNEWLINE
+lint_off -rule UNDRIVEN -file "/Users/hatemmohamed/Imager/src/runs/RUN_2025-12-11_00-28-28/tmp/7f7b2654871c4a8e98291ad73812547d.bb.v"
+lint_off -rule UNUSEDSIGNAL -file "/Users/hatemmohamed/Imager/src/runs/RUN_2025-12-11_00-28-28/tmp/7f7b2654871c4a8e98291ad73812547d.bb.v"
+lint_off -rule UNDRIVEN -file "/Users/hatemmohamed/Imager/src/runs/RUN_2025-12-11_00-28-28/tmp/6acf19fb312b4587a6675a87d7b4d8d8.bb.v"
+lint_off -rule UNUSEDSIGNAL -file "/Users/hatemmohamed/Imager/src/runs/RUN_2025-12-11_00-28-28/tmp/6acf19fb312b4587a6675a87d7b4d8d8.bb.v"
+lint_off -rule UNDRIVEN -file "/Users/hatemmohamed/Imager/src/ip/img_top/img_top.vh"
+lint_off -rule UNUSEDSIGNAL -file "/Users/hatemmohamed/Imager/src/ip/img_top/img_top.vh"
