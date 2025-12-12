@@ -182,6 +182,7 @@ always @(posedge clk) begin
     SET <= pixel_mode;
     column_out <= column_read;
     column_out_inv <= ~column_read; 
+    row_out <= row_read;
 
     if (current_state == RESET) begin
         //reset goes here
@@ -255,6 +256,7 @@ always @(posedge clk) begin
                 reg_rd_enable <= 1'b1;
                 reg_rd_addr <= reg_current_pixel_index;
                 readout_mem_in <= reg_out;       
+                readout_pix_in <= fpa_out;
                        
                 // send previous value out from buffer 
                 readout_buffer_src <= 1'b0;
