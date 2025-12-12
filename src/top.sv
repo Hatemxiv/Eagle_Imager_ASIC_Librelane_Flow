@@ -1,3 +1,5 @@
+`default_nettype logic
+
 module top #(
     parameter N = 8,
     parameter NUM_PIXELS = 32 //despite the name, this is num pixels in one direction
@@ -360,7 +362,7 @@ always @(posedge clk) begin
             comp_delay_count <= comp_delay_count + 1;
         end
         else begin 
-            comparison = 0;
+            comparison <= 0;
             comparison_inv <= 1;
             next_state <= DECISION;
             col_row_rst_n <= 1'b0;
@@ -381,7 +383,7 @@ always @(posedge clk) begin
             //provide current pixel value
             pooling_data_in <= fpa_out;
             
-            provide current pixel x and y coordinates for weighting logic
+            // provide current pixel x and y coordinates for weighting logic
             sram_sel_x <= ((current_pixel_index+1) % NUM_PIXELS) - 1;
             sram_sel_y <= ((current_pixel_index + 1) >> $clog2(NUM_PIXELS)) - 1;
             current_pixel_index <= current_pixel_index + 1;

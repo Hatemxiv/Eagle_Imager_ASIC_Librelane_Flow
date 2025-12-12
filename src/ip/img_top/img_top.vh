@@ -4,26 +4,24 @@
 module img_top (
     inout wire VSS,
     inout wire VDD,
-    inout wire comparison,
-    inout wire comparison_inv,
+    input wire clk,
 
-    inout wire [31:0] row_out,
-    inout wire [31:0] column_out_inv,
-    inout wire [31:0] column_out,
+    input wire comparison,
+    input wire comparison_inv,
 
-    inout wire [7:0]  fpa_out,
-
-    inout wire clk,
-
-    inout wire [7:0]  fpa_counter_signal,
-    inout wire        Precharging_value,
-    inout wire [7:0]  fpa_counter_signal_inv,
+    input wire [31:0] row_out,
+    input wire [31:0] column_out_inv,
+    input wire [31:0] column_out,
+    output wire [7:0]  fpa_out,
+    input wire [7:0]  fpa_counter_signal,
+    input wire        Precharging_value,
+    input wire [7:0]  fpa_counter_signal_inv,
 
     inout wire SF,
-    inout wire SET,
+    input wire SET,
     inout wire IREF,
     inout wire VINP, 
-    inout wire RST,
+    input wire RST,
     inout wire Vanode
 );
 
