@@ -1,5 +1,3 @@
-`default_nettype logic
-
 module top #(
     parameter N = 8,
     parameter NUM_PIXELS = 32 //despite the name, this is num pixels in one direction
@@ -11,37 +9,24 @@ module top #(
     input logic source_sel,
     output logic [N-1:0] frame_data_out,
 
-    // analog pins
-
-
-    `ifdef USE_POWER_PINS
-        inout wire VDD,
-        inout wire VSS,
-    `endif
-    inout logic Vanode,
-    inout logic IREF,
-    inout logic SF,
-    inout logic Precharging_value,
-    inout logic VINP
-
     // FPA 8 bit output, 1024 cycles to read 
-    // input logic [N-1:0] fpa_out,
-    // output logic [N-1:0] fpa_counter_signal,
-    // output logic [N-1:0] fpa_counter_signal_inv,
-    // output logic comparison,
-    // output logic comparison_inv,
-    // output logic fpa_wr_enable,
+    input logic [N-1:0] fpa_out,
+    output logic [N-1:0] fpa_counter_signal,
+    output logic [N-1:0] fpa_counter_signal_inv,
+    output logic comparison,
+    output logic comparison_inv,
+    output logic fpa_wr_enable,
 
-    // //compare phase signals for analog portion
-    // output [N-1:0] counter_value_out,
-    // output logic [NUM_PIXELS-1:0] column_out_inv,
-    // output logic [NUM_PIXELS-1:0] column_out,
-    // output logic [NUM_PIXELS-1:0] row_out,
-    // output logic source_sel_out,
-    // output logic SET,
-    // output logic RST
+    //compare phase signals for analog portion
+    output [N-1:0] counter_value_out,
+    input logic pixel_comparator_in, //assuming 0 for counter<pixel, 1 for counter>pixel
+    output logic [NUM_PIXELS-1:0] column_out_inv,
+    output logic [NUM_PIXELS-1:0] column_out,
+    output logic [NUM_PIXELS-1:0] row_out,
+    output logic source_sel_out,
+    output logic SET,
+    output logic RST
 );
-
 
 assign source_sel_out = source_sel;
 
@@ -72,7 +57,7 @@ logic counter_rst_n;
 logic counter_up_down;
 logic [N-1:0] counter_start_value;
 //logic [N-1:0] counter_value_out; //declared in port list
-//logic [N-1:0] counter_value_inv_out;
+logic [N-1:0] counter_value_inv_out;
 //readout buffer signals
 logic readout_buffer_rst_n;
 logic readout_buffer_src;
@@ -89,52 +74,6 @@ logic reg_wr_enable;
 logic reg_rd_enable;
 logic [N-1:0] reg_in;
 logic [N-1:0] reg_out;
-
-
-
-///////
-
-    logic [N-1:0] fpa_out;
-      logic [N-1:0] fpa_counter_signal;
-      logic [N-1:0] fpa_counter_signal_inv ;
-      logic comparison ;
-      logic comparison_inv ;
-      logic fpa_wr_enable ;
-
-    //compare phase signals for analog portion
-    logic [N-1:0] counter_value_out ;
-    logic [NUM_PIXELS-1:0] column_out_inv ;
-    logic [NUM_PIXELS-1:0] column_out ;
-    logic [NUM_PIXELS-1:0] row_out ;
-    logic source_sel_out ;
-    logic SET ;
-    logic RST;
-///////
-
-
-
-img_top img_top_inst (
-    .VSS (VSS),
-    .VDD (VDD),
-    .comparison (comparison),
-    .comparison_inv (comparison_inv),
-    .row_out (row_out),
-    .column_out_inv (column_out_inv),
-    .column_out (column_out),
-    .fpa_out (fpa_out),
-    .clk (clk),
-    .fpa_counter_signal (fpa_counter_signal),
-    .Precharging_value (Precharging_value),
-    .fpa_counter_signal_inv (fpa_counter_signal_inv),
-    .SF (SF),
-    .SET (SET),
-    .IREF (IREF),
-    .VINP (VINP),
-    .RST (RST),
-    .Vanode (Vanode)
-);
-
-
 
 //instantiate all submodules
 col_row_logic col_row_logic_inst (
@@ -243,6 +182,7 @@ always @(posedge clk) begin
     SET <= pixel_mode;
     column_out <= column_read;
     column_out_inv <= ~column_read; 
+    row_out <= row_read;
 
     if (current_state == RESET) begin
         //reset goes here
@@ -316,6 +256,7 @@ always @(posedge clk) begin
                 reg_rd_enable <= 1'b1;
                 reg_rd_addr <= reg_current_pixel_index;
                 readout_mem_in <= reg_out;       
+                readout_pix_in <= fpa_out;
                        
                 // send previous value out from buffer 
                 readout_buffer_src <= 1'b0;
@@ -362,7 +303,7 @@ always @(posedge clk) begin
             comp_delay_count <= comp_delay_count + 1;
         end
         else begin 
-            comparison <= 0;
+            comparison = 0;
             comparison_inv <= 1;
             next_state <= DECISION;
             col_row_rst_n <= 1'b0;
@@ -383,7 +324,7 @@ always @(posedge clk) begin
             //provide current pixel value
             pooling_data_in <= fpa_out;
             
-            // provide current pixel x and y coordinates for weighting logic
+            //provide current pixel x and y coordinates for weighting logic
             sram_sel_x <= ((current_pixel_index+1) % NUM_PIXELS) - 1;
             sram_sel_y <= ((current_pixel_index + 1) >> $clog2(NUM_PIXELS)) - 1;
             current_pixel_index <= current_pixel_index + 1;
