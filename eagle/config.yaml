@@ -15,7 +15,7 @@ VERILOG_FILES:
   - dir::verilog/readout_buffer.v
 
 CLOCK_PORT: clk
-CLOCK_PERIOD: 60
+CLOCK_PERIOD: 2000
 
 VDD_NETS:
   - VDD
