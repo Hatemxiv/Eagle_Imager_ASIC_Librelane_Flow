@@ -5,13 +5,13 @@ meta:
 DESIGN_NAME: top
 
 VERILOG_FILES:
-  - dir::top.sv
-  - dir::col_row_logic.sv
-  - dir::counter.v
-  - dir::shift_register.v
-  - dir::readout_buffer.v
-  - dir::pooling.sv
-  - dir::regfile.v
+  - dir::verilog/top.sv
+  - dir::verilog/col_row_logic.sv
+  - dir::verilog/counter.v
+  - dir::verilog/pooling.sv
+  - dir::verilog/shift_register.v
+  - dir::verilog/regfile.v
+  - dir::verilog/readout_buffer.v
 
 
 CLOCK_PORT: clk
